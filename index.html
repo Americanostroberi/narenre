@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prince Naren Health Reminder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">DAILY CARE</p>
+          <h1>Reminder untuk Prince Naren</h1>
+          <p class="subtitle">Catat kondisimu dan dapatkan pengingat perawatan yang sesuai.</p>
+        </div>
+        <div class="date-badge" id="todayBadge"></div>
+      </header>
+
+      <section class="card setup-card">
+        <label for="reminderDate">Tanggal dan waktu</label>
+        <input type="datetime-local" id="reminderDate" />
+      </section>
+
+      <section class="category-grid">
+        <article class="card category-card">
+          <button class="category-toggle" type="button" data-category="immune" aria-expanded="false">
+            <span>
+              <strong>Immune System</strong>
+              <small>Keluhan fisik atau kesehatan tubuh</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="category-options" id="immuneOptions"></div>
+        </article>
+
+        <article class="card category-card">
+          <button class="category-toggle" type="button" data-category="feeling" aria-expanded="false">
+            <span>
+              <strong>Feeling</strong>
+              <small>Suasana hati dan kondisi mental</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="category-options" id="feelingOptions"></div>
+        </article>
+      </section>
+
+      <section id="detailSection" class="card detail-card" hidden>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">Kondisi dipilih</p>
+            <h2 id="selectedTitle"></h2>
+          </div>
+          <button class="icon-button" id="clearSelection" type="button" aria-label="Hapus pilihan">×</button>
+        </div>
+
+        <div id="customConditionWrap" class="field" hidden>
+          <label for="customCondition">Nama kondisi lainnya</label>
+          <input type="text" id="customCondition" placeholder="Tulis kondisinya..." />
+        </div>
+
+        <div class="field">
+          <label for="careNotes">Yang perlu dilakukan</label>
+          <textarea id="careNotes" rows="4" placeholder="Contoh: istirahat, minum air, hindari aktivitas berat"></textarea>
+        </div>
+
+        <div class="medicine-header">
+          <h3>Saran obat dan penanganan</h3>
+        </div>
+        <div id="medicineList" class="medicine-list"></div>
+
+        <button class="primary-button" id="saveReminder" type="button">Simpan reminder</button>
+        <p class="medical-note">Pengingat ini bukan pengganti saran dokter. Hubungi tenaga kesehatan bila gejala berat atau memburuk.</p>
+      </section>
+
+      <section class="reminders-section">
+        <div class="section-heading">
+          <h2>Reminder tersimpan</h2>
+          <button class="text-button" id="enableNotifications" type="button">Aktifkan notifikasi</button>
+        </div>
+        <div id="savedReminders" class="saved-list"></div>
+      </section>
+
+      <section class="card notes-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CATATAN EDITOR</p>
+            <h2>Catatan untuk Naren</h2>
+          </div>
+          <span class="status-pill" id="notesStatus">Memuat catatan...</span>
+        </div>
+        <textarea id="quarterlyNote" rows="5" placeholder="Catatan yang ingin kamu sampaikan..." disabled></textarea>
+        <div class="notes-footer">
+          <small id="notesMeta">Catatan dapat diperbarui setiap 3 bulan.</small>
+          <button class="primary-button compact-button" id="saveQuarterlyNote" type="button" disabled>Simpan catatan</button>
+        </div>
+      </section>
+
+      <section class="card chat-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PRIVATE ROOM</p>
+            <h2>Ruang ngobrol</h2>
+          </div>
+          <span class="status-pill" id="chatStatus">Memuat...</span>
+        </div>
+        <p class="chat-description">Room privat untuk kamu dan Prince Naren. Hanya pesan teks yang bisa dikirim.</p>
+
+        <form id="chatLoginForm" class="login-form">
+          <label for="chatEmail">Email akun yang diizinkan</label>
+          <input type="email" id="chatEmail" autocomplete="username" required placeholder="nama@email.com" />
+          <label for="chatPassword">Password</label>
+          <input type="password" id="chatPassword" autocomplete="current-password" required placeholder="Password akun" />
+          <button class="primary-button" type="submit">Masuk ke room</button>
+        </form>
+
+        <div id="chatRoom" hidden>
+          <div class="chat-toolbar">
+            <span id="chatUser"></span>
+            <button class="text-button" id="chatLogout" type="button">Keluar</button>
+          </div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+          <form id="chatMessageForm" class="chat-compose">
+            <label class="sr-only" for="chatMessage">Pesan</label>
+            <textarea id="chatMessage" rows="2" maxlength="2000" placeholder="Tulis pesan..." required></textarea>
+            <button class="primary-button" type="submit">Kirim</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="supabase-chat.js"></script>
+  </body>
+</html>
